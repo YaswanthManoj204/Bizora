@@ -217,7 +217,7 @@
 
       var submitBtn = document.getElementById('submit-btn');
       var companyEl = document.getElementById('company');
-      var targetEmail = 'connect@bizorcapital.com';
+      var targetEmail = 'connect@bizoracapital.com';
 
       var payload = {
         name: fields.fullName.el.value.trim(),
