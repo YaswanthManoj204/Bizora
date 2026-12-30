@@ -215,11 +215,76 @@
         return;
       }
 
-      if (statusBox) {
-        statusBox.textContent =
-          'Form validation succeeded. Because this is a static frontend website, no enquiry has been transmitted — please connect a backend form handler or email service before going live.';
-        statusBox.hidden = false;
+      var submitBtn = document.getElementById('submit-btn');
+      var companyEl = document.getElementById('company');
+      var targetEmail = 'connect@bizorcapital.com';
+
+      var payload = {
+        name: fields.fullName.el.value.trim(),
+        email: fields.email.el.value.trim(),
+        phone: fields.phone.el.value.trim() || 'Not provided',
+        company: companyEl ? companyEl.value.trim() || 'Not provided' : 'Not provided',
+        service: fields.service.el.value,
+        message: fields.message.el.value.trim(),
+        _subject: 'New Business Enquiry (' + fields.service.el.value + ') — Bizora Capital',
+        _template: 'table',
+        _captcha: 'false'
+      };
+
+      if (submitBtn) {
+        submitBtn.disabled = true;
+        submitBtn.textContent = 'Sending...';
       }
+
+      fetch('https://formsubmit.co/ajax/' + targetEmail, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          Accept: 'application/json'
+        },
+        body: JSON.stringify(payload)
+      })
+        .then(function (response) {
+          if (!response.ok) {
+            throw new Error('Form submission failed');
+          }
+          return response.json();
+        })
+        .then(function () {
+          if (statusBox) {
+            statusBox.textContent =
+              'Thank you. Your enquiry has been sent to ' + targetEmail + '.';
+            statusBox.hidden = false;
+          }
+          form.reset();
+          Object.keys(fields).forEach(function (key) {
+            fields[key].el.setAttribute('aria-invalid', 'false');
+          });
+        })
+        .catch(function () {
+          var subject = encodeURIComponent('Business Enquiry — ' + payload.service);
+          var body = encodeURIComponent(
+            'Full Name: ' + payload.name +
+            '\nEmail: ' + payload.email +
+            '\nPhone: ' + payload.phone +
+            '\nCompany: ' + payload.company +
+            '\nService: ' + payload.service +
+            '\n\nMessage:\n' + payload.message
+          );
+          window.location.href = 'mailto:' + targetEmail + '?subject=' + subject + '&body=' + body;
+
+          if (statusBox) {
+            statusBox.textContent =
+              'Opening your email client to send this enquiry to ' + targetEmail + '.';
+            statusBox.hidden = false;
+          }
+        })
+        .finally(function () {
+          if (submitBtn) {
+            submitBtn.disabled = false;
+            submitBtn.innerHTML = 'Send Enquiry <i class="bi bi-arrow-right ms-2" aria-hidden="true"></i>';
+          }
+        });
     });
   }
 })();

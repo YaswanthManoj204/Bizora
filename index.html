@@ -484,7 +484,9 @@
               </div>
               <div class="contact-detail-row">
                 <span class="contact-label">Email</span>
-                <span class="contact-value">contact@bizoracapital.com</span>
+                <span class="contact-value">
+                  <a href="mailto:connect@bizorcapital.com" class="text-decoration-none">connect@bizorcapital.com</a>
+                </span>
               </div>
               <div class="contact-detail-row">
                 <span class="contact-label">Phone</span>
@@ -499,7 +501,10 @@
 
           <div class="col-lg-7" data-reveal>
             <div class="contact-form-panel">
-              <form id="enquiry-form" novalidate>
+              <form id="enquiry-form" action="https://formsubmit.co/connect@bizorcapital.com" method="POST" novalidate>
+                <input type="hidden" name="_subject" value="New Business Enquiry — Bizora Capital">
+                <input type="hidden" name="_template" value="table">
+                <input type="hidden" name="_captcha" value="false">
                 <div class="row g-3">
                   <div class="col-md-6">
                     <label for="fullName" class="form-label-custom">
@@ -593,7 +598,7 @@
                   </div>
 
                   <div class="col-12 pt-2">
-                    <button type="submit" class="btn-brand btn-brand-primary">
+                    <button type="submit" id="submit-btn" class="btn-brand btn-brand-primary">
                       Send Enquiry
                       <i class="bi bi-arrow-right ms-2" aria-hidden="true"></i>
                     </button>
@@ -609,7 +614,7 @@
                 ></div>
 
                 <p class="form-backend-note mb-0">
-                  Note: This is a static frontend preview. Backend integration is required to receive and process form submissions.
+                  Enquiries are directed to <a href="mailto:connect@bizorcapital.com">connect@bizorcapital.com</a>.
                 </p>
               </form>
             </div>
@@ -655,7 +660,7 @@
         <div class="col-md-4 col-lg-3">
           <h3 class="footer-heading">Contact Details</h3>
           <ul class="footer-contact-list">
-            <li>contact@bizoracapital.com</li>
+            <li><a href="mailto:connect@bizorcapital.com">connect@bizorcapital.com</a></li>
             <li>+1 (555) 010-4820</li>
             <li>120 Business Avenue, Suite 400</li>
           </ul>

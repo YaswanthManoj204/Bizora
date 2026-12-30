@@ -41,6 +41,9 @@
 html {
   scroll-behavior: smooth;
   scroll-padding-top: calc(var(--header-height) + 1.25rem);
+  overflow-x: clip;
+  max-width: 100%;
+  overscroll-behavior-x: none;
 }
 
 body {
@@ -52,6 +55,9 @@ body {
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   overflow-x: clip;
+  max-width: 100%;
+  width: 100%;
+  overscroll-behavior-x: none;
 }
 
 .container {
@@ -419,6 +425,7 @@ textarea:focus-visible {
   position: relative;
   padding-left: 1rem;
   padding-bottom: 1rem;
+  overflow: hidden;
 }
 
 .hero-backdrop-panel {
@@ -451,8 +458,8 @@ textarea:focus-visible {
 
 .hero-curve-accent {
   position: absolute;
-  right: -0.5rem;
-  bottom: -0.75rem;
+  right: 0.25rem;
+  bottom: 0;
   width: clamp(120px, 16vw, 180px);
   height: auto;
   z-index: 2;
@@ -553,28 +560,37 @@ textarea:focus-visible {
 .scope-list {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 0.5rem 1.25rem;
+  gap: 0.625rem;
   list-style: none;
   padding: 0;
   margin: 0;
+  counter-reset: scope-item;
 }
 
 .scope-list li {
-  position: relative;
-  padding-left: 0.875rem;
+  counter-increment: scope-item;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.6875rem 0.9375rem;
+  background-color: var(--bg-alt);
+  border: 1px solid var(--border-color);
+  border-left: 2px solid var(--color-amber);
+  border-radius: var(--radius-sm);
   font-size: 0.90625rem;
   font-weight: 500;
   color: var(--text-primary);
 }
 
-.scope-list li::before {
-  content: '';
-  position: absolute;
-  left: 0;
-  top: 0.62em;
-  width: 5px;
-  height: 5px;
-  background-color: var(--color-amber);
+.scope-list li::after {
+  content: "0" counter(scope-item);
+  font-family: var(--font-heading);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: var(--text-secondary);
+  flex-shrink: 0;
 }
 
 .service-figure {
@@ -895,6 +911,17 @@ textarea:focus-visible {
 
 .footer-contact-list li {
   color: rgba(255, 255, 255, 0.78);
+}
+
+.footer-contact-list a {
+  color: rgba(255, 255, 255, 0.88);
+  text-decoration: none;
+}
+
+.footer-contact-list a:hover,
+.footer-contact-list a:focus-visible {
+  color: var(--color-amber-bright);
+  text-decoration: underline;
 }
 
 .footer-social {
