@@ -977,6 +977,17 @@ textarea:focus-visible {
   color: rgba(255, 255, 255, 0.65);
 }
 
+.footer-legal-links a {
+  color: rgba(255, 255, 255, 0.78);
+  text-decoration: none;
+}
+
+.footer-legal-links a:hover,
+.footer-legal-links a:focus-visible {
+  color: var(--color-amber-bright);
+  text-decoration: underline;
+}
+
 /* Scroll Reveal (Progressive Enhancement — visible by default if JS disabled)
    ========================================================================== */
 .js-enabled [data-reveal] {
